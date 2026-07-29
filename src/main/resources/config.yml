@@ -1,0 +1,192 @@
+# OmniAnimation configuration
+# Built-in 3D particle weapon-slash combo arcs with optional ModelEngine R4 rig support.
+# Reload live with /omnianim reload.
+
+# mode:
+#   always-on   : equips animation session whenever a matching weapon is held
+#   combat-only : activates on the first attack/flourish and releases after combat-idle-ticks
+mode: always-on
+view-range-blocks: 32
+
+# Show arm-only ModelEngine rigs only to the wielder so bystanders do not see doubled arms.
+self-view-only: true
+prevent-block-break: true
+combat-idle-ticks: 200
+
+damage:
+  # false = animations and VFX only; external plugins handle damage via FlexAttackEvent
+  enabled: true
+
+particle-fallback:
+  # Render built-in 3D particle slash arcs, directional sounds, and ActionBar combo counters
+  # whenever ModelEngine is not installed or a category's .bbmodel blueprint is absent.
+  enabled: true
+  # Set true to also render 3D particle slash arcs alongside active ModelEngine rigs.
+  always-show-with-model: false
+  actionbar-enabled: true
+  combo-format: "&e%category% &7| &fCombo %step%/%max%"
+  finisher-format: "&6&l%category% &7| &c&lCombo %step%/%max% Finisher"
+  special-format: "&b&l%category% &7| &fSpecial Strike"
+  inspect-format: "&7%category% | Weapon Inspect"
+
+update-checker:
+  enabled: true
+  modrinth-slug: "omnianimation"
+  spigot-resource-id: ""
+
+detect:
+  # String PDC tag on an item selecting its category directly (works with any item plugin)
+  pdc-category-key: "omnianimation:category"
+  # String PDC tag selecting a bespoke override by id
+  pdc-weapon-key: "omnianimation:weapon"
+  materials:
+    greatsword: [NETHERITE_SWORD, DIAMOND_SWORD]
+    katana: [IRON_SWORD, GOLDEN_SWORD]
+    scythe: [NETHERITE_HOE, DIAMOND_HOE, IRON_HOE]
+    spear: [TRIDENT]
+    dual_daggers: [STONE_SWORD, WOODEN_SWORD]
+
+gui:
+  browser:
+    title: "&8OmniAnimation - Weapon Styles"
+    rows: 4
+    filler-material: GRAY_STAINED_GLASS_PANE
+    category-slots: [11, 12, 13, 14, 15]
+    toggle-slot: 29
+    admin-slot: 31
+    close-slot: 33
+  admin:
+    title: "&8OmniAnimation - Admin Panel"
+    rows: 4
+    filler-material: BLACK_STAINED_GLASS_PANE
+    category-slots: [11, 12, 13, 14, 15]
+    fallback-toggle-slot: 20
+    always-particles-slot: 21
+    mode-toggle-slot: 22
+    damage-toggle-slot: 23
+    reload-slot: 24
+    back-slot: 31
+
+categories:
+  greatsword:
+    enabled: true
+    display-name: "Greatsword"
+    description: "Heavy wide-arc cleaves with an overhead shockwave finisher."
+    icon: NETHERITE_SWORD
+    demo-material: NETHERITE_SWORD
+    model: flex_greatsword
+    style: SLASH_ARC
+    particle-color: "#F59E0B"
+    finisher-color: "#EF4444"
+    swing-sound: ENTITY_PLAYER_ATTACK_SWEEP
+    finisher-sound: ENTITY_PLAYER_ATTACK_CRIT
+    hold: {anim: hold, lerp-in-ticks: 0, lerp-out-ticks: 8}
+    unheld: {anim: unheld}
+    flourish: {anim: flourish, cooldown-ticks: 20}
+    inspect: {anim: inspect, cooldown-ticks: 70}
+    sequence: ordered
+    reset-ticks: 45
+    attacks:
+      - {anim: attack_1, damage: 5.0, damage-tick: 4, end-tick: 14, range: 4.0, angle: 120}
+      - {anim: attack_2, damage: 5.5, damage-tick: 4, end-tick: 14, range: 4.0, angle: 125}
+      - {anim: attack_3, damage: 7.5, damage-tick: 5, end-tick: 18, range: 4.5, angle: 135}
+    special: {anim: special, damage: 9.0, damage-tick: 8, end-tick: 24, range: 5.0, angle: 150, cooldown-ticks: 100}
+
+  katana:
+    enabled: true
+    display-name: "Katana"
+    description: "Fast crescent draws finishing in a twin cross-cut."
+    icon: IRON_SWORD
+    demo-material: IRON_SWORD
+    model: flex_katana
+    style: CRESCENT_CUT
+    particle-color: "#38BDF8"
+    finisher-color: "#E0F2FE"
+    swing-sound: ENTITY_PLAYER_ATTACK_SWEEP
+    finisher-sound: ENTITY_PLAYER_ATTACK_STRONG
+    hold: {anim: hold, lerp-in-ticks: 0, lerp-out-ticks: 6}
+    unheld: {anim: unheld}
+    flourish: {anim: flourish, cooldown-ticks: 18}
+    inspect: {anim: inspect, cooldown-ticks: 60}
+    sequence: ordered
+    reset-ticks: 38
+    attacks:
+      - {anim: attack_1, damage: 4.0, damage-tick: 3, end-tick: 10, range: 3.8, angle: 105}
+      - {anim: attack_2, damage: 4.5, damage-tick: 3, end-tick: 10, range: 3.8, angle: 110}
+      - {anim: attack_3, damage: 6.5, damage-tick: 4, end-tick: 14, range: 4.2, angle: 125}
+    special: {anim: special, damage: 8.0, damage-tick: 6, end-tick: 20, range: 4.8, angle: 130, cooldown-ticks: 80}
+
+  scythe:
+    enabled: true
+    display-name: "Scythe"
+    description: "Sweeping 180-degree reaping arcs built for crowd control."
+    icon: NETHERITE_HOE
+    demo-material: NETHERITE_HOE
+    model: flex_scythe
+    style: REAPING_SWEEP
+    particle-color: "#A855F7"
+    finisher-color: "#EC4899"
+    swing-sound: ENTITY_PLAYER_ATTACK_SWEEP
+    finisher-sound: ENTITY_WITHER_SHOOT
+    hold: {anim: hold, lerp-in-ticks: 0, lerp-out-ticks: 8}
+    unheld: {anim: unheld}
+    flourish: {anim: flourish, cooldown-ticks: 22}
+    inspect: {anim: inspect, cooldown-ticks: 65}
+    sequence: ordered
+    reset-ticks: 45
+    attacks:
+      - {anim: attack_1, damage: 4.5, damage-tick: 4, end-tick: 13, range: 4.4, angle: 150}
+      - {anim: attack_2, damage: 5.0, damage-tick: 4, end-tick: 13, range: 4.4, angle: 160}
+      - {anim: attack_3, damage: 7.0, damage-tick: 5, end-tick: 18, range: 4.8, angle: 180}
+    special: {anim: special, damage: 8.5, damage-tick: 8, end-tick: 24, range: 5.2, angle: 200, cooldown-ticks: 100}
+
+  spear:
+    enabled: true
+    display-name: "Spear"
+    description: "Long-reach piercing thrusts ending in a spiral lance burst."
+    icon: TRIDENT
+    demo-material: TRIDENT
+    model: flex_spear
+    style: PIERCING_THRUST
+    particle-color: "#EAB308"
+    finisher-color: "#FEF08A"
+    swing-sound: ITEM_TRIDENT_THROW
+    finisher-sound: ITEM_TRIDENT_RIPTIDE_1
+    hold: {anim: hold, lerp-in-ticks: 0, lerp-out-ticks: 6}
+    unheld: {anim: unheld}
+    flourish: {anim: flourish, cooldown-ticks: 20}
+    inspect: {anim: inspect, cooldown-ticks: 60}
+    sequence: ordered
+    reset-ticks: 40
+    attacks:
+      - {anim: attack_1, damage: 4.5, damage-tick: 3, end-tick: 11, range: 5.0, angle: 65}
+      - {anim: attack_2, damage: 5.0, damage-tick: 3, end-tick: 11, range: 5.2, angle: 65}
+      - {anim: attack_3, damage: 7.0, damage-tick: 5, end-tick: 16, range: 5.6, angle: 80}
+    special: {anim: special, damage: 8.5, damage-tick: 7, end-tick: 22, range: 6.0, angle: 90, cooldown-ticks: 90}
+
+  dual_daggers:
+    enabled: true
+    display-name: "Dual Daggers"
+    description: "Rapid twin-blade X-slashes with short recovery windows."
+    icon: GOLDEN_SWORD
+    demo-material: STONE_SWORD
+    model: flex_dual_daggers
+    style: TWIN_CROSS
+    particle-color: "#10B981"
+    finisher-color: "#6EE7B7"
+    swing-sound: ENTITY_PLAYER_ATTACK_NODAMAGE
+    finisher-sound: ENTITY_PLAYER_ATTACK_CRIT
+    hold: {anim: hold, lerp-in-ticks: 0, lerp-out-ticks: 4}
+    unheld: {anim: unheld}
+    flourish: {anim: flourish, cooldown-ticks: 15}
+    inspect: {anim: inspect, cooldown-ticks: 55}
+    sequence: ordered
+    reset-ticks: 34
+    attacks:
+      - {anim: attack_1, damage: 3.5, damage-tick: 2, end-tick: 8, range: 3.2, angle: 95}
+      - {anim: attack_2, damage: 3.5, damage-tick: 2, end-tick: 8, range: 3.2, angle: 95}
+      - {anim: attack_3, damage: 5.5, damage-tick: 3, end-tick: 12, range: 3.6, angle: 115}
+    special: {anim: special, damage: 7.0, damage-tick: 5, end-tick: 16, range: 4.0, angle: 125, cooldown-ticks: 70}
+
+# Bespoke weapons can keep their own model and moveset via PDC weapon tag or display-name:
+overrides: {}

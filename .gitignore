@@ -1,0 +1,30 @@
+# Build output
+build/
+out/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Gradle / Kotlin caches
+.gradle/
+.kotlin/
+
+# JVM crash logs
+hs_err_pid*.log
+replay_pid*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
+.claude-terminal
+
+target/
+.claude/
+*.log
+dist/
+
+plans/

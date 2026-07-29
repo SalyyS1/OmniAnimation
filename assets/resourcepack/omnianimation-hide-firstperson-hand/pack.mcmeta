@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "pack_format": 15,
+    "supported_formats": [
+      15,
+      32767
+    ],
+    "description": "OmniAnimation - hides the vanilla first-person weapon while a flex rig is active"
+  }
+}

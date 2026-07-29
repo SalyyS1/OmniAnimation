@@ -1,0 +1,22 @@
+name: OmniAnimation
+version: '${version}'
+main: com.omni.animation.OmniAnimationPlugin
+api-version: '1.21'
+folia-supported: true
+softdepend: [ModelEngine]
+description: Weapon combo animations with built-in 3D particle slash arcs and optional ModelEngine R4 rigs.
+author: OmniSMP
+
+commands:
+  omnianim:
+    description: Weapon animation browser, personal toggle, version info, and admin controls
+    aliases: [oa, omnianimation]
+    usage: /omnianim <gui|admin|toggle|version|reload|test> [args]
+
+permissions:
+  omnianimation.use:
+    description: Browse weapon styles, preview combos, and toggle personal animations
+    default: true
+  omnianimation.admin:
+    description: Manage categories, demo weapons, test rigs, and reload configuration
+    default: op
