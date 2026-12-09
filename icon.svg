@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="64" fill="#1E1B3A"/>
+  <path d="M56 124 V56 H124" fill="none" stroke="#A78BFA" stroke-width="14" stroke-linecap="square"/>
+  <path d="M388 56 H456 V124" fill="none" stroke="#A78BFA" stroke-width="14" stroke-linecap="square"/>
+  <path d="M56 388 V456 H124" fill="none" stroke="#A78BFA" stroke-width="14" stroke-linecap="square"/>
+  <path d="M388 456 H456 V388" fill="none" stroke="#A78BFA" stroke-width="14" stroke-linecap="square"/>
+  <text x="256" y="284" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="196" font-weight="700" fill="#F5F3FF">OA</text>
+  <text x="256" y="426" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="4" fill="#A78BFA">ANIMATION</text>
+</svg>
